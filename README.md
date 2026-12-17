@@ -8,14 +8,14 @@ Araştırma görevlileri olarak birlikte geliştirdiğimiz Claude skill'leri.
 
 ## Kurulum
 
-Önce GitHub'daki repo davetini kabul edin.
-
 1. Claude'da [Plugins](https://claude.ai/customize/plugins) sayfasını açın.
-2. **Add > Add marketplace** deyip `mew1010/Research-Assistant-Skills` yazın. İstenirse GitHub hesabınızı bağlayın.
+2. **Add > Add marketplace** deyip `mew1010/Research-Assistant-Skills` yazın.
 3. İstediğiniz skill'i kurun.
 4. Güncellemeleri kendiliğinden almak için **Sync automatically** seçeneğini açın.
 
 ## Skill güncelleme
+
+Davetli değilseniz GitHub değişikliğinizi kendi kopyanızda (fork) açar, oradan pull request gönderebilirsiniz.
 
 1. GitHub'da skill'in `SKILL.md` dosyasını açıp kalem simgesine tıklayın.
 2. Değişikliği yapın ve **Commit changes** derken pull request açmayı seçin.
