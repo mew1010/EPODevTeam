@@ -1,0 +1,14 @@
+{
+  "name": "research-assistant-skills",
+  "description": "Araştırma görevlilerinin birlikte geliştirdiği Claude skill'leri",
+  "owner": {
+    "name": "mew1010"
+  },
+  "plugins": [
+    {
+      "name": "kitap-bolumu-olusturucu",
+      "source": "./plugins/kitap-bolumu-olusturucu",
+      "description": "Türkçe veya İngilizce akademik kitap bölümü yazar."
+    }
+  ]
+}
