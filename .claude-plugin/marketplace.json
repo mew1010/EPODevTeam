@@ -14,6 +14,11 @@
       "name": "apa-kaynakca-olusturma",
       "source": "./plugins/apa-kaynakca-olusturma",
       "description": "DOI, bağlantı, PDF ya da kaynak listesinden APA 7'ye uygun kaynakça ve metin içi atıflar üretir."
+    },
+    {
+      "name": "tubitak-proje-degerlendir",
+      "source": "./plugins/tubitak-proje-degerlendir",
+      "description": "TÜBİTAK ARDEB proje önerilerini hakem formu ölçütlerine göre puanlar; forma kopyalanacak sade bir Word dosyası verir."
     }
   ]
 }
