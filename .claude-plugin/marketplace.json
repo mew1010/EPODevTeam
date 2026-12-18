@@ -19,6 +19,11 @@
       "name": "tubitak-proje-degerlendir-v1",
       "source": "./plugins/tubitak-proje-degerlendir-v1",
       "description": "TÜBİTAK ARDEB proje önerilerini hakem formu ölçütlerine göre puanlar; forma kopyalanacak sade bir Word dosyası verir."
+    },
+    {
+      "name": "ders-muafiyet-raporu-v1",
+      "source": "./plugins/ders-muafiyet-raporu-v1",
+      "description": "Aftan, yatay/dikey geçişle ya da başka üniversiteden gelen öğrencinin MEÜ Ders Muafiyet Raporunu transkriptten Word olarak doldurur."
     }
   ]
 }

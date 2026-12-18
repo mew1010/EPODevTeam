@@ -1,0 +1,25 @@
+{
+  "_not": "Tamamen sahte örnek. Gerçek öğrenci kaydı bu klasöre yazılmaz.",
+  "ogrenci": {
+    "ad_soyad": "ÖRNEK ÖĞRENCİ",
+    "ogrenci_no": "00000000000",
+    "bolum": "Eğitim Bilimleri",
+    "program": "Eğitim Programları ve Öğretim Tezli Yüksek Lisans Programı",
+    "ogretim": "Örgün",
+    "intibak_sinifi": "1. Sınıf",
+    "oss_puani_ortalama": "",
+    "gecis_turu": "yeni_kayit"
+  },
+  "dersler": [
+    {
+      "universite_birim": "Örnek Üniversitesi Eğitim Bilimleri Enstitüsü – Eğitim Programları ve Öğretim Tezli YL Programı",
+      "onceki": {"yy": "I.", "kod": "EPO501", "ad": "Eğitimde Araştırma Yöntemleri", "kredi_akts": "3 / 7", "harf": "BA", "rakam": "3.50"},
+      "meu":    {"yy": "I.", "kod": "EPO5001", "ad": "Bilimsel Araştırma Yöntemleri", "kredi_akts": "3 / 8", "harf": "BA", "rakam": "3.50"}
+    },
+    {
+      "universite_birim": "Örnek Üniversitesi Eğitim Bilimleri Enstitüsü – Eğitim Programları ve Öğretim Tezli YL Programı",
+      "onceki": {"yy": "II.", "kod": "EPO502", "ad": "Program Geliştirme", "kredi_akts": "3 / 6", "harf": "AA", "rakam": "4.00"},
+      "meu":    {"yy": "II.", "kod": "EPO5002", "ad": "Eğitimde Program Geliştirme", "kredi_akts": "3 / 6", "harf": "AA", "rakam": "4.00"}
+    }
+  ]
+}

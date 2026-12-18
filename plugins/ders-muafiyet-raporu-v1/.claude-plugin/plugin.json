@@ -1,0 +1,4 @@
+{
+  "name": "ders-muafiyet-raporu-v1",
+  "description": "Aftan, yatay/dikey geçişle ya da başka üniversiteden gelen öğrencinin MEÜ Ders Muafiyet Raporunu (MEÜ.EÖ.FR-034/02) transkriptten okuyup Word olarak doldurur; saydırılacak dersleri kullanıcıya sorar, notları YÖK tablosuyla çevirir."
+}
