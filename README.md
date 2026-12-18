@@ -5,6 +5,7 @@ Araştırma görevlileri olarak birlikte geliştirdiğimiz Claude skill'leri.
 | Skill | Ne yapar? |
 |---|---|
 | `kitap-bolumu-olusturucu` | Türkçe veya İngilizce akademik kitap bölümü yazar. |
+| `apa-kaynakca-olusturma` | DOI, bağlantı, PDF ya da kaynak listesinden APA 7 kaynakça ve metin içi atıf üretir. |
 
 ## Kurulum
 
