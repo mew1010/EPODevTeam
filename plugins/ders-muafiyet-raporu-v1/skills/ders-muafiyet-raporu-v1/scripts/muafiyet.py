@@ -49,10 +49,35 @@ OGRENCI_ALANLARI = [
 DERS_ALANLARI = ["yy", "kod", "ad", "kredi_akts", "harf", "rakam"]
 EN_AZ_DERS_SATIRI = 4  # örnek formdaki gövde satırı sayısı (3 ders + 1 boş)
 VARSAYILAN_EN_FAZLA_DERS = 3
-BOS_OLABILIR = {"oss_puani_ortalama"}  # örnek formda boş; kullanıcı onayıyla "" yazılır
+# Kullanıcı onayıyla "" yazılabilen alanlar: ÖSS örnek formda boş; yeni kayıtta
+# numara çoğu zaman henüz belli değildir, formda elle doldurulur.
+BOS_OLABILIR = {"oss_puani_ortalama", "ogrenci_no"}
+# "Rakam" sütununa harf notunun katsayısı yazılır (kullanıcı kararı).
+KATSAYI = {"AA": "4.00", "BA": "3.50", "BB": "3.00", "CB": "2.50", "CC": "2.00",
+           "DC": "1.50", "DD": "1.00", "FF": "0.00"}
 
 
 # --------------------------------------------------------------- kontrol
+def rakamlari_tamamla(kayit):
+    """rakam null ise ve harf katsayı tablosundaysa katsayıyı yazar. Yazılanları döndürür."""
+    yazilan = []
+    dersler = kayit.get("dersler") if isinstance(kayit, dict) else None
+    if not isinstance(dersler, list):
+        return yazilan
+    for i, ders in enumerate(dersler, 1):
+        if not isinstance(ders, dict):
+            continue
+        for taraf in ("onceki", "meu"):
+            bilgi = ders.get(taraf)
+            if not isinstance(bilgi, dict) or bilgi.get("rakam") is not None:
+                continue
+            harf = bilgi.get("harf")
+            if isinstance(harf, str) and harf.strip().upper() in KATSAYI:
+                bilgi["rakam"] = KATSAYI[harf.strip().upper()]
+                yazilan.append("%d. ders, %s: %s -> %s" % (i, taraf, harf, bilgi["rakam"]))
+    return yazilan
+
+
 def eksikleri_bul(kayit, en_fazla=VARSAYILAN_EN_FAZLA_DERS):
     """Eksik ve hatalı alanları Türkçe satırlar olarak döndürür."""
     if not isinstance(kayit, dict):
@@ -298,6 +323,8 @@ def main(argv=None):
     except (OSError, json.JSONDecodeError) as hata:
         print("HATA: kayıt okunamadı: %s" % hata)
         return 1
+    for satir in rakamlari_tamamla(kayit):
+        print("Rakam harf katsayısından yazıldı: " + satir)
     sorunlar = eksikleri_bul(kayit, a.en_fazla)
     if sorunlar:
         print("EKSİK / HATALI (%d):" % len(sorunlar))

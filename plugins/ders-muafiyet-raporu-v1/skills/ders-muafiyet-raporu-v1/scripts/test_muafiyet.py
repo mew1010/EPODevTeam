@@ -185,3 +185,25 @@ def test_virgullu_ve_fazla_haneli_not():
     assert m.yok_100luk("3,10") == "79.00"
     with pytest.raises(ValueError):
         m.yok_100luk("3.335")
+
+
+def test_rakam_harf_katsayisindan(kayit):
+    kayit["dersler"][0]["onceki"]["rakam"] = None
+    kayit["dersler"][0]["meu"]["rakam"] = None
+    kayit["dersler"][0]["meu"]["harf"] = "BA"
+    yazilan = m.rakamlari_tamamla(kayit)
+    assert len(yazilan) == 2
+    assert kayit["dersler"][0]["meu"]["rakam"] == "3.50"
+    assert m.eksikleri_bul(kayit) == []
+
+
+def test_bilinmeyen_harf_rakam_eksik_kalir(kayit):
+    kayit["dersler"][0]["onceki"]["harf"] = "G"
+    kayit["dersler"][0]["onceki"]["rakam"] = None
+    assert m.rakamlari_tamamla(kayit) == []
+    assert any("önceki üniversite: rakam" in s for s in m.eksikleri_bul(kayit))
+
+
+def test_ogrenci_no_bos_olabilir(kayit):
+    kayit["ogrenci"]["ogrenci_no"] = ""
+    assert m.eksikleri_bul(kayit) == []
