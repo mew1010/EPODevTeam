@@ -53,8 +53,9 @@ VARSAYILAN_EN_FAZLA_DERS = 3
 # numara çoğu zaman henüz belli değildir, formda elle doldurulur.
 BOS_OLABILIR = {"oss_puani_ortalama", "ogrenci_no"}
 # "Rakam" sütununa harf notunun katsayısı yazılır (kullanıcı kararı).
+# Katsayılar MEÜ Başarı Takip Çizelgesi'ndeki harf notu tablosundandır.
 KATSAYI = {"AA": "4.00", "BA": "3.50", "BB": "3.00", "CB": "2.50", "CC": "2.00",
-           "DC": "1.50", "DD": "1.00", "FF": "0.00"}
+           "DC": "1.50", "DD": "1.00", "FD": "0.50", "FF": "0.00"}
 
 
 # --------------------------------------------------------------- kontrol

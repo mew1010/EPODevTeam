@@ -26,9 +26,23 @@ Okuyamadığın, emin olmadığın ya da belgede olmayan her bilgiyi not et. Tah
 - Saydırılacak ders yoksa `"dersler": []` yaz. Form boş ders tablosuyla çıkar; bu geçerli bir sonuçtur.
 
 **3. Notları çevir.** Formun dipnotlarına uy:
-- **Harf** sütununa harf notu, **Rakam** sütununa o harfin katsayısı yazılır (kullanıcı kararı): AA 4.00, BA 3.50, BB 3.00, CB 2.50, CC 2.00, DC 1.50, DD 1.00, FF 0.00. Kayıtta `rakam` alanını `null` bırakırsan betik katsayıyı harften yazar; 100'lük puanı Rakam sütununa yazma.
+- **Harf** sütununa harf notu, **Rakam** sütununa o harfin katsayısı yazılır (kullanıcı kararı). MEÜ'nün harf notu tablosu (MEÜ Başarı Takip Çizelgesi'nde basılı, 2026):
+
+  | Harf | Katsayı | Puan |
+  |---|---|---|
+  | AA | 4.00 | 90–100 |
+  | BA | 3.50 | 80–89 |
+  | BB | 3.00 | 70–79 |
+  | CB | 2.50 | 65–69 |
+  | CC | 2.00 | 60–64 |
+  | DC | 1.50 | 55–59 |
+  | DD | 1.00 | 50–54 |
+  | FD | 0.50 | 40–49 |
+  | FF | 0.00 | 0–39 |
+
+  F1, F2 = 0.00; BL Başarılı, BZ Başarısız, MF Muaf (katsayısız). Önceki üniversitenin yalnız 100'lük puanı varsa MEÜ harfi bu aralıklardan bulunur; sonucu özet tabloda göster. Kayıtta `rakam` alanını `null` bırakırsan betik katsayıyı harften yazar; 100'lük puanı Rakam sütununa yazma.
 - Önceki üniversite AA–FF sistemini kullanıyorsa MEÜ harfi aynı harftir.
-- Önceki üniversite farklı bir sistem (5'lik, yalnız 100'lük, "Geçti/G") kullanıyorsa MEÜ harfini uydurma. 100'lük puan varsa onu esas al (dipnot \*\*\*); yalnız 4'lük not varsa 100'lük karşılığını YÖK tablosundan bul (dipnot \*\*\*\*), değeri göster ve harfi kullanıcıya sor:
+- Önceki üniversite farklı bir sistem (5'lik, yalnız 100'lük, "Geçti/G") kullanıyorsa MEÜ harfini uydurma. 100'lük puan varsa onu esas alıp yukarıdaki aralıklardan harfi bul (dipnot \*\*\*); yalnız 4'lük not varsa 100'lük karşılığını YÖK tablosundan bul (dipnot \*\*\*\*). "Geçti/G" gibi puansız notlarda harfi kullanıcıya sor:
   ```
   python scripts/muafiyet.py not --dortluk 3.10     # -> 100'lük 79.00
   python scripts/muafiyet.py not --yuzluk 79        # -> 4'lük 3.10
