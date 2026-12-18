@@ -4,9 +4,9 @@ Araştırma görevlileri olarak birlikte geliştirdiğimiz Claude skill'leri.
 
 | Skill | Ne yapar? |
 |---|---|
-| `kitap-bolumu-olusturucu` | Türkçe veya İngilizce akademik kitap bölümü yazar. |
-| `apa-kaynakca-olusturma` | DOI, bağlantı, PDF ya da kaynak listesinden APA 7 kaynakça ve metin içi atıf üretir. |
-| `tubitak-proje-degerlendir` | TÜBİTAK ARDEB proje önerilerini hakem formu ölçütlerine göre puanlar, forma kopyalanacak Word dosyası verir. |
+| `kitap-bolumu-olusturucu-v1` | Türkçe veya İngilizce akademik kitap bölümü yazar. |
+| `apa-kaynakca-olusturma-v1` | DOI, bağlantı, PDF ya da kaynak listesinden APA 7 kaynakça ve metin içi atıf üretir. |
+| `tubitak-proje-degerlendir-v1` | TÜBİTAK ARDEB proje önerilerini hakem formu ölçütlerine göre puanlar, forma kopyalanacak Word dosyası verir. |
 
 ## Kurulum
 
@@ -26,7 +26,7 @@ Davetli değilseniz GitHub değişikliğinizi kendi kopyanızda (fork) açar, or
 
 ## Yeni skill ekleme
 
-1. `plugins/kitap-bolumu-olusturucu` klasörünü örnek alıp `plugins/` altında aynı yapıda yeni bir klasör açın.
+1. `plugins/kitap-bolumu-olusturucu-v1` klasörünü örnek alıp `plugins/` altında aynı yapıda yeni bir klasör açın.
 2. Klasör adlarını, `plugin.json` ve `SKILL.md` içindeki `name` ve `description` alanlarını kendi skill'inize göre yazın.
 3. Skill'i `.claude-plugin/marketplace.json` listesine ve yukarıdaki tabloya ekleyin.
 4. Değişikliği `main`'e kaydedin.

@@ -6,18 +6,18 @@
   },
   "plugins": [
     {
-      "name": "kitap-bolumu-olusturucu",
-      "source": "./plugins/kitap-bolumu-olusturucu",
+      "name": "kitap-bolumu-olusturucu-v1",
+      "source": "./plugins/kitap-bolumu-olusturucu-v1",
       "description": "Türkçe veya İngilizce akademik kitap bölümü yazar."
     },
     {
-      "name": "apa-kaynakca-olusturma",
-      "source": "./plugins/apa-kaynakca-olusturma",
+      "name": "apa-kaynakca-olusturma-v1",
+      "source": "./plugins/apa-kaynakca-olusturma-v1",
       "description": "DOI, bağlantı, PDF ya da kaynak listesinden APA 7'ye uygun kaynakça ve metin içi atıflar üretir."
     },
     {
-      "name": "tubitak-proje-degerlendir",
-      "source": "./plugins/tubitak-proje-degerlendir",
+      "name": "tubitak-proje-degerlendir-v1",
+      "source": "./plugins/tubitak-proje-degerlendir-v1",
       "description": "TÜBİTAK ARDEB proje önerilerini hakem formu ölçütlerine göre puanlar; forma kopyalanacak sade bir Word dosyası verir."
     }
   ]

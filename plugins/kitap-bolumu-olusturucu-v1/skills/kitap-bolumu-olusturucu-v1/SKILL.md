@@ -1,5 +1,5 @@
 ---
-name: "kitap-bolumu-olusturucu"
+name: "kitap-bolumu-olusturucu-v1"
 description: "Akademik kitap bölümü (kuramsal/alanyazın derleme ya da araştırma bulgusu sunan) Türkçe veya İngilizce yazar; kitap bölümü, book chapter, editörlü kitaba bölüm ya da bölüm çağrısı söz konusu olduğunda kullan."
 ---
 

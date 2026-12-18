@@ -1,5 +1,5 @@
 ---
-name: apa-kaynakca-olusturma
+name: apa-kaynakca-olusturma-v1
 description: DOI, bağlantı, PDF ya da dağınık yazılmış kaynak listesinden APA 7'ye uygun kaynakça ve metin içi atıflar (ayraç içi ve anlatı içi) üretir. Türkçe (vd., t.y., ss.) ve İngilizce (et al., n.d., pp.) yazar. Biçimlendirmeyi betik yapar, token harcamaz. Kullanıcı "APA'ya çevir", "kaynakça oluştur", "kaynakçamı düzelt", "atıf ver", "metin içi atıf", "APA 7", "references", "bu DOI'leri yaz" ya da "bu PDF'lerin kaynakçası" dediğinde kullanılır.
 ---
 # APA 7 Kaynakça Oluşturma
