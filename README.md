@@ -1,4 +1,4 @@
-# Research-Assistant-Skills
+# EPODevTeam
 
 Araştırma görevlileri olarak birlikte geliştirdiğimiz Claude skill'leri.
 
@@ -11,7 +11,7 @@ Araştırma görevlileri olarak birlikte geliştirdiğimiz Claude skill'leri.
 ## Kurulum
 
 1. Claude'da [Plugins](https://claude.ai/customize/plugins) sayfasını açın.
-2. **Add > Add marketplace** deyip `mew1010/Research-Assistant-Skills` yazın.
+2. **Add > Add marketplace** deyip `mew1010/EPODevTeam` yazın.
 3. İstediğiniz skill'i kurun.
 4. Güncellemeleri kendiliğinden almak için **Sync automatically** seçeneğini açın.
 
