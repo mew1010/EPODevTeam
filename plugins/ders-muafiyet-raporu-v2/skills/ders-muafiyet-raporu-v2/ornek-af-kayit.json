@@ -1,0 +1,20 @@
+{
+  "_not": "Tamamen sahte örnek. Gerçek öğrenci kaydı bu klasöre yazılmaz.",
+  "form": "af",
+  "ogrenci": {
+    "enstitu": "Eğitim Bilimleri Enstitüsü",
+    "anabilim_dali": "Eğitim Bilimleri Anabilim Dalı",
+    "program": "Eğitim Programları ve Öğretim Tezli Yüksek Lisans Programı",
+    "sinif_seviye": "Yüksek Lisans / 1. Sınıf",
+    "eski_no": "00000000000",
+    "yeni_no": "",
+    "tc_kimlik_no": "",
+    "ad_soyad": "ÖRNEK ÖĞRENCİ"
+  },
+  "dersler": [
+    {"eski": {"bim_kodu": "EPÖ 501", "kod": "010201710019", "ad": "Öğrenme - Öğretme Süreçleri"},
+     "yeni": {"bim_kodu": "", "kod": "010201710019", "ad": "Öğrenme - Öğretme Süreçleri", "puan": "90", "not": "AA"}},
+    {"eski": {"bim_kodu": "EPÖ 524", "kod": "010201710058", "ad": "Temel İstatistik"},
+     "yeni": {"bim_kodu": "", "kod": "010201710058", "ad": "Temel İstatistik", "puan": "88", "not": "BA"}}
+  ]
+}

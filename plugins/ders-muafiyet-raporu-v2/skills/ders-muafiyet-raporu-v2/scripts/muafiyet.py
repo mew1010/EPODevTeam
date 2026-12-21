@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""MEÜ Ders Muafiyet Raporu (MEÜ.EÖ.FR-034/02) doldurucu.
+"""MEÜ muafiyet formları doldurucu.
+
+İki form vardır; kayıttaki "form" alanı seçer:
+  "muafiyet" (varsayılan)  Ders Muafiyet Raporu (MEÜ.EÖ.FR-034/02): yatay/dikey geçiş,
+                           başka üniversiteden gelen öğrenci.
+  "af"                     Af Öğrencisi Sorumluluk Belirleme Formu.
 
 Komutlar:
   kontrol KAYIT.json            Eksik ya da hatalı alanları listeler.
@@ -25,6 +30,8 @@ from lxml import etree
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
 SABLON = os.path.join(BURASI, "..", "assets", "muafiyet_sablon.docx")
+AF_SABLON = os.path.join(BURASI, "..", "assets", "af_sablon.docx")
+FORMLAR = ("muafiyet", "af")
 
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 W14 = "http://schemas.microsoft.com/office/word/2010/wordml"
@@ -58,10 +65,36 @@ KATSAYI = {"AA": "4.00", "BA": "3.50", "BB": "3.00", "CB": "2.50", "CC": "2.00",
            "DC": "1.50", "DD": "1.00", "FD": "0.50", "FF": "0.00"}
 
 
+# Af formu ------------------------------------------------------------------
+AF_OGRENCI_ALANLARI = [
+    # (json anahtarı, formdaki etiket); öğrenci no ayrıca: eski_no + yeni_no
+    ("enstitu", "Enstitü / Fakülte / Yüksekokul"),
+    ("anabilim_dali", "Anabilim Dalı / Bölüm"),
+    ("program", "Program"),
+    ("sinif_seviye", "Sınıf / Seviye"),
+    ("tc_kimlik_no", "TC Kimlik No / Yabancı No"),
+    ("ad_soyad", "Adı Soyadı"),
+]
+AF_NO_ETIKETI = "Eski / Yeni Öğrenci No"
+AF_ESKI_ALANLARI = ["bim_kodu", "kod", "ad"]
+AF_YENI_ALANLARI = ["bim_kodu", "kod", "ad", "puan", "not"]
+AF_EN_AZ_DERS_SATIRI = 5  # formdaki satır sayısı
+# Kullanıcı onayıyla "" olabilenler (TC ve numaralar bilinmeyebilir; BİM kodu
+# yeni müfredatta görünmeyebilir, formda elle yazılır).
+AF_BOS_OLABILIR = {"eski_no", "yeni_no", "tc_kimlik_no"}
+AF_DERS_BOS_OLABILIR = {"bim_kodu"}
+
+
+def form_turu(kayit):
+    return kayit.get("form", "muafiyet") if isinstance(kayit, dict) else "muafiyet"
+
+
 # --------------------------------------------------------------- kontrol
 def rakamlari_tamamla(kayit):
     """rakam null ise ve harf katsayı tablosundaysa katsayıyı yazar. Yazılanları döndürür."""
     yazilan = []
+    if form_turu(kayit) != "muafiyet":
+        return yazilan
     dersler = kayit.get("dersler") if isinstance(kayit, dict) else None
     if not isinstance(dersler, list):
         return yazilan
@@ -79,20 +112,82 @@ def rakamlari_tamamla(kayit):
     return yazilan
 
 
-def eksikleri_bul(kayit, en_fazla=VARSAYILAN_EN_FAZLA_DERS):
-    """Eksik ve hatalı alanları Türkçe satırlar olarak döndürür."""
-    if not isinstance(kayit, dict):
-        return ["Kayıt bir JSON nesnesi ({...}) olmalı."]
-    sorunlar = []
-    ogr = kayit.get("ogrenci")
-    if not isinstance(ogr, dict):
-        return ["'ogrenci' bölümü yok."]
-
+def _alan_denetcisi(sorunlar):
     def alan(deger, ad, bos_olabilir=False):
         if deger is None or (deger == "" and not bos_olabilir):
             sorunlar.append(ad + " eksik")
         elif not isinstance(deger, str):
             sorunlar.append("%s metin olmalı (tırnak içinde), şu an: %r" % (ad, deger))
+    return alan
+
+
+def _ders_listesi(kayit, en_fazla, sorunlar):
+    dersler = kayit.get("dersler")
+    if dersler is None:
+        sorunlar.append("'dersler' listesi yok (saydırılacak ders yoksa [] yazın).")
+        return []
+    if not isinstance(dersler, list):
+        sorunlar.append("'dersler' bir liste olmalı.")
+        return None
+    if len(dersler) > en_fazla:
+        sorunlar.append(
+            "En fazla %d ders saydırılabilir, kayıtta %d ders var." % (en_fazla, len(dersler))
+        )
+    return dersler
+
+
+def af_eksikleri_bul(kayit, en_fazla=VARSAYILAN_EN_FAZLA_DERS):
+    sorunlar = []
+    alan = _alan_denetcisi(sorunlar)
+    ogr = kayit.get("ogrenci")
+    if not isinstance(ogr, dict):
+        return ["'ogrenci' bölümü yok."]
+    for anahtar, etiket in AF_OGRENCI_ALANLARI + [("eski_no", "Eski Öğrenci No"),
+                                                   ("yeni_no", "Yeni Öğrenci No")]:
+        alan(ogr.get(anahtar), "Öğrenci bilgisi: %s (%s)" % (etiket, anahtar),
+             anahtar in AF_BOS_OLABILIR)
+    dersler = _ders_listesi(kayit, en_fazla, sorunlar)
+    if dersler is None:
+        return sorunlar
+    for i, ders in enumerate(dersler, 1):
+        if not isinstance(ders, dict):
+            sorunlar.append("%d. ders bir JSON nesnesi olmalı" % i)
+            continue
+        for taraf, ad, alanlar in (("eski", "eski ders", AF_ESKI_ALANLARI),
+                                   ("yeni", "yeni ders", AF_YENI_ALANLARI)):
+            bilgi = ders.get(taraf)
+            if not isinstance(bilgi, dict):
+                sorunlar.append("%d. ders: %s bilgisi yok" % (i, ad))
+                continue
+            for a in alanlar:
+                alan(bilgi.get(a), "%d. ders, %s: %s" % (i, ad, a),
+                     taraf == "yeni" and a in AF_DERS_BOS_OLABILIR)
+    imza = kayit.get("imza")
+    if imza is not None:
+        if not isinstance(imza, dict):
+            sorunlar.append("'imza' bir JSON nesnesi olmalı")
+        else:
+            for a in ("ad", "unvan"):
+                if imza.get(a) is not None and not isinstance(imza[a], str):
+                    sorunlar.append("imza %s metin olmalı" % a)
+    return sorunlar
+
+
+def eksikleri_bul(kayit, en_fazla=VARSAYILAN_EN_FAZLA_DERS):
+    """Eksik ve hatalı alanları Türkçe satırlar olarak döndürür."""
+    if not isinstance(kayit, dict):
+        return ["Kayıt bir JSON nesnesi ({...}) olmalı."]
+    form = form_turu(kayit)
+    if form not in FORMLAR:
+        return ["Form türü geçersiz: %r (muafiyet | af)" % form]
+    if form == "af":
+        return af_eksikleri_bul(kayit, en_fazla)
+    sorunlar = []
+    ogr = kayit.get("ogrenci")
+    if not isinstance(ogr, dict):
+        return ["'ogrenci' bölümü yok."]
+
+    alan = _alan_denetcisi(sorunlar)
 
     for anahtar, etiket in OGRENCI_ALANLARI:
         alan(ogr.get(anahtar), "Öğrenci bilgisi: %s (%s)" % (etiket, anahtar),
@@ -103,16 +198,9 @@ def eksikleri_bul(kayit, en_fazla=VARSAYILAN_EN_FAZLA_DERS):
     elif tur not in GECIS_TURLERI:
         sorunlar.append("Geçiş türü geçersiz: %r (yatay | dikey | yeni_kayit)" % tur)
 
-    dersler = kayit.get("dersler")
+    dersler = _ders_listesi(kayit, en_fazla, sorunlar)
     if dersler is None:
-        sorunlar.append("'dersler' listesi yok (saydırılacak ders yoksa [] yazın).")
-        dersler = []
-    if not isinstance(dersler, list):
-        return sorunlar + ["'dersler' bir liste olmalı."]
-    if len(dersler) > en_fazla:
-        sorunlar.append(
-            "En fazla %d ders saydırılabilir, kayıtta %d ders var." % (en_fazla, len(dersler))
-        )
+        return sorunlar
     for i, ders in enumerate(dersler, 1):
         if not isinstance(ders, dict):
             sorunlar.append("%d. ders bir JSON nesnesi olmalı" % i)
@@ -155,12 +243,25 @@ def run_metni_yaz(run, deger):
 
 
 def hucreye_yaz(tc, deger):
-    """Hücrenin ilk paragrafındaki ilk run'a yazar (şablonda her hücrede tek run var)."""
+    """Hücrenin ilk paragrafındaki ilk run'a yazar. Run yoksa paragrafın
+    biçimiyle (pPr/rPr) yeni bir run açar."""
     p = tc.find(w("p"))
     run = p.find(w("r"))
     if run is None:
         run = etree.SubElement(p, w("r"))
+        ppr_rpr = p.find(w("pPr") + "/" + w("rPr"))
+        if ppr_rpr is not None:
+            rpr = copy.deepcopy(ppr_rpr)
+            # Paragraf işaretine özgü öğeler run rPr'ında geçersizdir.
+            for ad in ("ins", "del", "moveFrom", "moveTo", "rPrChange"):
+                for el in rpr.findall(w(ad)):
+                    rpr.remove(el)
+            run.insert(0, rpr)
     run_metni_yaz(run, str(deger))
+
+
+def bosluk_birlestir(yazi):
+    return " ".join(yazi.split())
 
 
 def kimlikleri_yenile(el, kullanilan):
@@ -234,10 +335,65 @@ def belgeyi_doldur(kok, kayit):
             hucreye_yaz(tc, komisyon[anahtar])
 
 
-def doldur(kayit, cikti, sablon=SABLON):
+def af_belgeyi_doldur(kok, kayit):
+    ogr = kayit["ogrenci"]
+    bilgi, muaf_tablosu = kok.findall(".//" + w("tbl"))[:2]
+
+    # 1) Öğrenci bilgileri: etikete göre satırı bul.
+    degerler = {etiket: ogr[anahtar] for anahtar, etiket in AF_OGRENCI_ALANLARI}
+    eski, yeni = ogr["eski_no"], ogr["yeni_no"]
+    degerler[AF_NO_ETIKETI] = "%s / %s" % (eski, yeni) if (eski or yeni) else ""
+    bulunan = set()
+    for tr in bilgi.findall(w("tr")):
+        hucreler = tr.findall(w("tc"))
+        if len(hucreler) != 2:
+            continue
+        etiket = bosluk_birlestir(metin(hucreler[0]))
+        if etiket in degerler:
+            hucreye_yaz(hucreler[1], degerler[etiket])
+            bulunan.add(etiket)
+    eksik = set(degerler) - bulunan
+    if eksik:
+        raise RuntimeError("Şablonda etiket bulunamadı: " + ", ".join(sorted(eksik)))
+
+    # 2) Muaf sayılan dersler. "Başarısız olduğu dersler" tablosu boş kalır
+    #    (kullanıcı kararı).
+    govde = muaf_tablosu.findall(w("tr"))[3:]
+    dersler = kayit["dersler"]
+    kullanilan = set(kok.xpath("//@w14:paraId | //@w14:textId", namespaces={"w14": W14}))
+    while len(govde) < max(AF_EN_AZ_DERS_SATIRI, len(dersler)):
+        tr = copy.deepcopy(govde[-1])
+        kimlikleri_yenile(tr, kullanilan)
+        govde[-1].addnext(tr)
+        govde.append(tr)
+    for tr, d in zip(govde, dersler):
+        degerler = [d["eski"][a] for a in AF_ESKI_ALANLARI]
+        degerler += [d["yeni"][a] for a in AF_YENI_ALANLARI]
+        for tc, deger in zip(tr.findall(w("tc")), degerler):
+            hucreye_yaz(tc, deger)
+
+    # 3) İmza (isteğe bağlı): ad ve unvan şablondakinin yerine yazılır.
+    imza = kayit.get("imza") or {}
+    paragraflar = list(kok.iter(w("p")))
+    for i, p in enumerate(paragraflar[:-1]):
+        if "Anabilim Dalı Başkanı" in metin(paragraflar[i + 1]):
+            if imza.get("ad"):
+                run_metni_yaz(p.findall(w("r"))[-1], imza["ad"])
+            if imza.get("unvan"):
+                run_metni_yaz(paragraflar[i + 1].findall(w("r"))[-1], imza["unvan"])
+            break
+    else:
+        if imza.get("ad") or imza.get("unvan"):
+            raise RuntimeError("Şablonda imza paragrafı bulunamadı.")
+
+
+def doldur(kayit, cikti, sablon=None):
+    af = form_turu(kayit) == "af"
+    if sablon is None:
+        sablon = AF_SABLON if af else SABLON
     with zipfile.ZipFile(sablon) as zin:
         kok = etree.fromstring(zin.read("word/document.xml"))
-        belgeyi_doldur(kok, kayit)
+        (af_belgeyi_doldur if af else belgeyi_doldur)(kok, kayit)
         yeni = etree.tostring(kok, xml_declaration=True, encoding="UTF-8", standalone=True)
         with zipfile.ZipFile(cikti, "w", zipfile.ZIP_DEFLATED) as zout:
             for bilgi in zin.infolist():  # sıra korunur: [Content_Types].xml önde
@@ -335,10 +491,10 @@ def main(argv=None):
             print("Word dosyası yazılmadı. Eksikleri kullanıcıya sorup kaydı tamamlayın.")
         return 1
     if a.komut == "kontrol":
-        print("Kayıt tam: %d ders." % len(kayit["dersler"]))
+        print("Kayıt tam (%s formu): %d ders." % (form_turu(kayit), len(kayit["dersler"])))
         return 0
     doldur(kayit, a.cikti)
-    print("Yazıldı: %s (%d ders)" % (a.cikti, len(kayit["dersler"])))
+    print("Yazıldı: %s (%s formu, %d ders)" % (a.cikti, form_turu(kayit), len(kayit["dersler"])))
     return 0
 
 

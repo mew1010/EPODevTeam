@@ -1,0 +1,4 @@
+{
+  "name": "ders-muafiyet-raporu-v2",
+  "description": "Aftan dönen öğrenci için Af Öğrencisi Sorumluluk Belirleme Formunu, yatay/dikey geçişle ya da başka üniversiteden gelen öğrenci için MEÜ Ders Muafiyet Raporunu transkriptten Word olarak doldurur. Saydırılacak dersleri kullanıcıya sorar, notları MEÜ harf tablosu ve YÖK tablosuyla çevirir."
+}

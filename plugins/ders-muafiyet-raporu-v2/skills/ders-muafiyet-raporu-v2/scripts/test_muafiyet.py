@@ -207,3 +207,102 @@ def test_bilinmeyen_harf_rakam_eksik_kalir(kayit):
 def test_ogrenci_no_bos_olabilir(kayit):
     kayit["ogrenci"]["ogrenci_no"] = ""
     assert m.eksikleri_bul(kayit) == []
+
+
+# --------------------------------------------------------------- af formu
+AF_ORNEK = os.path.join(BURASI, "..", "ornek-af-kayit.json")
+
+
+@pytest.fixture
+def af_kayit():
+    with open(AF_ORNEK, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_af_ornek_tam(af_kayit):
+    assert m.eksikleri_bul(af_kayit) == []
+
+
+def test_af_doldur(af_kayit, tmp_path):
+    cikti = tmp_path / "af.docx"
+    m.doldur(af_kayit, str(cikti))
+    bilgi, muaf, basarisiz = tablolar(cikti)
+    satirlar = {m.bosluk_birlestir("".join(tr.findall(W + "tc")[0].itertext())):
+                "".join(tr.findall(W + "tc")[1].itertext())
+                for tr in bilgi.findall(W + "tr") if len(tr.findall(W + "tc")) == 2}
+    assert satirlar["Adı Soyadı"] == "ÖRNEK ÖĞRENCİ"
+    assert satirlar["Eski / Yeni Öğrenci No"] == "00000000000 / "
+    assert satirlar["Sınıf / Seviye"] == "Yüksek Lisans / 1. Sınıf"
+    govde = muaf.findall(W + "tr")[3:]
+    assert len(govde) == 5
+    ilk = ["".join(tc.itertext()) for tc in govde[0].findall(W + "tc")]
+    assert ilk == ["EPÖ 501", "010201710019", "Öğrenme - Öğretme Süreçleri", "",
+                   "010201710019", "Öğrenme - Öğretme Süreçleri", "90", "AA"]
+    assert "".join(govde[2].itertext()) == ""
+    # Başarısız dersler tablosu boş kalır.
+    assert all("".join(tr.itertext()) == "" for tr in basarisiz.findall(W + "tr")[3:])
+    # Yazılan run, hücrenin biçimini (Arial) taşır.
+    run = govde[0].findall(W + "tc")[0].find(".//" + W + "r")
+    assert run.find(W + "rPr/" + W + "rFonts").get(W + "ascii") == "Arial"
+
+
+def test_af_bos_tablo(af_kayit, tmp_path):
+    af_kayit["dersler"] = []
+    cikti = tmp_path / "af.docx"
+    m.doldur(af_kayit, str(cikti))
+    assert all("".join(tr.itertext()) == "" for tr in tablolar(cikti)[1].findall(W + "tr")[3:])
+
+
+def test_af_eksik_alanlar(af_kayit):
+    af_kayit["ogrenci"]["sinif_seviye"] = None
+    af_kayit["ogrenci"]["ad_soyad"] = ""
+    del af_kayit["dersler"][0]["yeni"]["puan"]
+    sorunlar = m.eksikleri_bul(af_kayit)
+    assert any("Sınıf / Seviye" in s for s in sorunlar)
+    assert any("Adı Soyadı" in s for s in sorunlar)
+    assert any("1. ders, yeni ders: puan" in s for s in sorunlar)
+
+
+def test_af_en_fazla_uc(af_kayit):
+    af_kayit["dersler"] = [copy.deepcopy(af_kayit["dersler"][0]) for _ in range(4)]
+    assert any("En fazla 3" in s for s in m.eksikleri_bul(af_kayit))
+
+
+def test_af_fazla_ders_satir_ekler(af_kayit, tmp_path):
+    af_kayit["dersler"] = [copy.deepcopy(af_kayit["dersler"][0]) for _ in range(6)]
+    cikti = tmp_path / "af.docx"
+    m.doldur(af_kayit, str(cikti))
+    assert len(tablolar(cikti)[1].findall(W + "tr")[3:]) == 6
+
+
+def test_af_imza_degisir(af_kayit, tmp_path):
+    af_kayit["imza"] = {"ad": "Prof. Dr. Örnek Başkan", "unvan": "Anabilim Dalı Başkanı V."}
+    cikti = tmp_path / "af.docx"
+    m.doldur(af_kayit, str(cikti))
+    paragraflar = ["".join(p.itertext()).strip() for p in belge(cikti).iter(W + "p")]
+    i = paragraflar.index("Prof. Dr. Örnek Başkan")
+    assert paragraflar[i + 1] == "Anabilim Dalı Başkanı V."
+    assert not any("YANPAR" in p for p in paragraflar)
+
+
+def test_gecersiz_form(af_kayit):
+    af_kayit["form"] = "baska"
+    assert any("Form türü" in s for s in m.eksikleri_bul(af_kayit))
+
+
+def test_af_sablonda_kisisel_bilgi_yok():
+    with zipfile.ZipFile(m.AF_SABLON) as z:
+        assert "docProps/core0.xml" not in z.namelist()
+        for ad in z.namelist():
+            if ad.endswith((".xml", ".rels")):
+                v = z.read(ad).decode("utf-8")
+                for iz in ("lastModifiedBy", "dc:creator"):
+                    assert iz not in v, (ad, iz)
+
+
+def test_af_eski_bim_kodu_bos_olamaz(af_kayit):
+    af_kayit["dersler"][0]["eski"]["bim_kodu"] = ""
+    assert any("1. ders, eski ders: bim_kodu" in s for s in m.eksikleri_bul(af_kayit))
+    af_kayit["dersler"][0]["eski"]["bim_kodu"] = "EPÖ 501"
+    af_kayit["dersler"][0]["yeni"]["bim_kodu"] = ""
+    assert m.eksikleri_bul(af_kayit) == []

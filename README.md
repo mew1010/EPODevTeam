@@ -7,7 +7,7 @@ Araştırma görevlileri olarak birlikte geliştirdiğimiz Claude skill'leri.
 | `kitap-bolumu-olusturucu-v1` | Türkçe veya İngilizce akademik kitap bölümü yazar. |
 | `apa-kaynakca-olusturma-v1` | DOI, bağlantı, PDF ya da kaynak listesinden APA 7 kaynakça ve metin içi atıf üretir. |
 | `tubitak-proje-degerlendir-v1` | TÜBİTAK ARDEB proje önerilerini hakem formu ölçütlerine göre puanlar, forma kopyalanacak Word dosyası verir. |
-| `ders-muafiyet-raporu-v1` | Aftan ya da başka üniversiteden gelen öğrencinin MEÜ Ders Muafiyet Raporunu transkriptten Word olarak doldurur. |
+| `ders-muafiyet-raporu-v2` | Aftan dönen öğrenci için Af Öğrencisi Sorumluluk Belirleme Formunu, yatay/dikey geçişle gelen öğrenci için MEÜ Ders Muafiyet Raporunu transkriptten Word olarak doldurur. |
 
 ## Kurulum
 
