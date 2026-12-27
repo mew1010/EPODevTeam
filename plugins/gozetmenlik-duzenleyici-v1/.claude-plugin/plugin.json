@@ -1,0 +1,4 @@
+{
+  "name": "gozetmenlik-duzenleyici-v1",
+  "description": "Karışık sınav gözetmenlik listesinden (Excel) kullanıcının kendi görevlerini ayıklar, tarihe göre sıralar, gereksiz sütunları kaldırır, sonucu ilk listeyle karşılaştırır ve yeni bir Excel olarak verir."
+}

@@ -24,6 +24,11 @@
       "name": "ders-muafiyet-raporu-v2",
       "source": "./plugins/ders-muafiyet-raporu-v2",
       "description": "Aftan dönen öğrenci için Af Öğrencisi Sorumluluk Belirleme Formunu, yatay/dikey geçişle ya da başka üniversiteden gelen öğrenci için MEÜ Ders Muafiyet Raporunu transkriptten Word olarak doldurur."
+    },
+    {
+      "name": "gozetmenlik-duzenleyici-v1",
+      "source": "./plugins/gozetmenlik-duzenleyici-v1",
+      "description": "Karışık sınav gözetmenlik listesinden (Excel) kendi görevlerinizi ayıklar, tarihe göre sıralar ve ilk listeyle karşılaştırılmış yeni bir Excel verir."
     }
   ]
 }

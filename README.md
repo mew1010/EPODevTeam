@@ -8,6 +8,7 @@ Araştırma görevlileri olarak birlikte geliştirdiğimiz Claude skill'leri.
 | `apa-kaynakca-olusturma-v1` | DOI, bağlantı, PDF ya da kaynak listesinden APA 7 kaynakça ve metin içi atıf üretir. |
 | `tubitak-proje-degerlendir-v1` | TÜBİTAK ARDEB proje önerilerini hakem formu ölçütlerine göre puanlar, forma kopyalanacak Word dosyası verir. |
 | `ders-muafiyet-raporu-v2` | Aftan dönen öğrenci için Af Öğrencisi Sorumluluk Belirleme Formunu, yatay/dikey geçişle gelen öğrenci için MEÜ Ders Muafiyet Raporunu transkriptten Word olarak doldurur. |
+| `gozetmenlik-duzenleyici-v1` | Karışık sınav gözetmenlik listesinden (Excel) kendi görevlerinizi ayıklar, tarihe göre sıralar ve ilk listeyle karşılaştırılmış yeni bir Excel verir. |
 
 ## Kurulum
 
