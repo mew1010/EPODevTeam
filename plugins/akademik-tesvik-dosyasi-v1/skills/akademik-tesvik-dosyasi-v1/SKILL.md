@@ -1,13 +1,13 @@
 ---
 name: "akademik-tesvik-dosyasi-v1"
-description: "Yayımlanmış bir kitap bölümünün akademik teşvik belgelerini toplar, denetler ve tek PDF'te birleştirir: kapak, künye, içindekiler, bölüm, davet ve kabul mektubu, yayınevi belgesi. Kullanıcı 'akademik teşvik', 'teşvik dosyası', 'teşvik başvurusu', 'kitap bölümümün belgeleri', 'davet mektubunda kitap adı boş', 'davet ve kabul mektuplarını yenile' ya da 'bölümüm kaç puan eder' dediğinde kullan. Makale, atıf, proje ve YÖKSİS girişini kapsamaz; bölüm yazmak için kitap-bolumu-olusturucu kullanılır."
+description: "Yayımlanmış bir kitap bölümünün akademik teşvik belgelerini toplar, denetler ve tek PDF'te birleştirir: kapak, künye, içindekiler, bölüm, davet ve kabul mektubu, yayınevi belgesi. Kullanıcı 'akademik teşvik', 'teşvik dosyası', 'teşvik başvurusu', 'kitap bölümümün belgeleri', 'davet mektubunda kitap adı boş', 'davet ve kabul mektuplarını yenile' ya da 'bölümüm kaç puan eder' dediğinde kullan. Kitap bölümünde ya da makalede ortak yazar varsa belgeleri ona e-postayla göndermeyi teklif eder. Makale dosyası hazırlamayı, atıf, proje ve YÖKSİS girişini kapsamaz; bölüm yazmak için kitap-bolumu-olusturucu kullanılır."
 ---
 
 # Akademik Teşvik Dosyası: Kitap Bölümü
 
 Her bölüm için tek PDF hazırlanır. Sayfa ayırma, boş mektup denetimi ve birleştirme `scripts/tesvik.py` ile yapılır; bunları elle yapma. Kitabı bulmak, mektubun kimin hesabında olduğunu anlamak ve onay almak senin işin.
 
-Betik Python 3.8+ ve `pymupdf` ister. Yoksa kurmadan önce kullanıcıya sor. Aşağıdaki `scripts/` yolu bu skill'in klasörüne göredir.
+Betik Python 3.9+ ve `pymupdf` ister. Yoksa kurmadan önce kullanıcıya sor. Aşağıdaki `scripts/` yolu bu skill'in klasörüne göredir.
 
 ## İş akışı
 
@@ -18,6 +18,7 @@ Betik Python 3.8+ ve `pymupdf` ister. Yoksa kurmadan önce kullanıcıya sor. A�
 - [ ] 4. Sayfalar bulundu ve gözle doğrulandı
 - [ ] 5. Tek PDF yapıldı ve denetlendi
 - [ ] 6. Puan ve eksikler bildirildi
+- [ ] 7. Ortak yazar varsa e-posta teklif edildi
 ```
 
 ### 1. Bölümleri listele
@@ -85,3 +86,34 @@ python scripts/tesvik.py birlestir kayit-Y01.json
 
 - Toplamı iki duruma göre de ver ve 30 puanlık eşikle karşılaştır. Yayınevinin uluslararası sayılıp sayılmayacağına üniversite komisyonu karar verir; kesin puan söyleme.
 - Üniversitenin o yılki belge listesini sor. Listeler farklıdır ve bu skill'deki sıradan önce gelir.
+
+### 7. Ortak yazara göndermeyi teklif et
+
+Aynı belgeler ortak yazarın teşvik başvurusunda da işe yarar. Yayının başka yazarı varsa, kullanıcı istemese de bir kez teklif et: "Belgeleri [ad]'a e-postayla göndermemi ister misin?" Kullanıcı istemezse yeniden sorma.
+
+Davet ve kabul mektupları kişiye özeldir. Kullanıcının mektuplarını ortak yazara gönderme. Mektupsuz PDF'i şöyle üret:
+
+```
+python scripts/tesvik.py birlestir kayit-Y01.json --mektupsuz
+```
+
+Bu, `cikti` dosyasının yanına adı `_ortak-yazar` ile biten bir PDF yazar. Ortak yazarın kendi adına düzenlenmiş mektupları eldeyse onları ayrıca ekle; yoksa e-postada hangi mektubu nereden alacağını yaz.
+
+Yayın makaleyse betiği kullanma. Kullanıcının elindeki makale PDF'ini ve derginin tarandığını gösteren belgeyi ekle.
+
+1. Adresi yayındaki yazar bilgilerinden al ya da kullanıcıya sor. Tahmin etme.
+2. Alıcıyı, konuyu, metni ve eklerin adlarını kullanıcıya göster. Açık onay almadan gönderme.
+3. Birden çok ortak yazar varsa her birine ayrı e-posta hazırla.
+4. E-posta aracı yoksa ya da dosya ekleyemiyorsa metni kopyalanacak biçimde ver ve eklenecek dosyaların yollarını yaz. Eki olmayan e-postayı gönderme.
+
+Örnek metin:
+
+```
+Konu: [Bölüm adı] için akademik teşvik belgeleri
+
+Merhaba [Ad],
+Ortak yazarı olduğumuz "[Bölüm adı]" için hazırladığım teşvik belgelerini ekte gönderiyorum. Dosyada kapak, künye, içindekiler, bölüm ve yayınevi belgesi var.
+Davet ve kabul mektupları kişiye özel olduğu için kendi adınıza olanları eklemeniz gerekiyor: [ekte / nereden alınacağı].
+İyi çalışmalar,
+[Kullanıcının adı]
+```

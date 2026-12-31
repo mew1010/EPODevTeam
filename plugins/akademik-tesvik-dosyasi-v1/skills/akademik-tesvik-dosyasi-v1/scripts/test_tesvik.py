@@ -69,6 +69,13 @@ class Deneme(unittest.TestCase):
             self.assertEqual([x[1:] for x in d.get_toc()], [["Kapak", 1], ["Künye", 2], ["İçindekiler", 3], ["Bölüm", 4],
                              ["Davet mektubu", 6], ["Kabul mektubu", 7], ["Yayınevi belgesi", 8]])
 
+    def test_ortak_yazar_pdfinde_mektup_yok(self):
+        kod, c = self.calistir("birlestir", self.kayit(), "--mektupsuz")
+        self.assertEqual(kod, 0, c)
+        self.assertFalse((self.k / "sonuc.pdf").exists())
+        with pymupdf.open(self.k / "sonuc_ortak-yazar.pdf") as d:
+            self.assertEqual([x[1] for x in d.get_toc()], ["Kapak", "Künye", "İçindekiler", "Bölüm", "Yayınevi belgesi"])
+
     def test_bos_mektupta_durur(self):
         kod, c = self.calistir("birlestir", self.kayit(mektuplar=[{"tur": "davet", "dosya": "bos.pdf"}]))
         self.assertEqual(kod, 1)

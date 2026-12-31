@@ -3,6 +3,7 @@
   tesvik.py bul KITAP.pdf --baslik "Bölüm başlığı"   sayfa aralıklarını önerir
   tesvik.py kontrol KAYIT.json                       belgeleri denetler
   tesvik.py birlestir KAYIT.json                     denetler, sonra tek PDF yapar
+  tesvik.py birlestir KAYIT.json --mektupsuz         ortak yazara gidecek PDF'i yapar
 
 Çıkış kodu: 0 temiz, 1 hata var, 2 yanlış kullanım ya da okunamayan dosya.
 Gerekli paket: pymupdf
@@ -174,7 +175,7 @@ def denetle(k):
     return hatalar, uyarilar
 
 
-def birlestir(k):
+def birlestir(k, mektupsuz=False):
     cikti = pymupdf.open()
     yer_imleri = []
 
@@ -187,7 +188,8 @@ def birlestir(k):
     for alan, ad in PARCALAR:
         ekle(kitap, sayfa_listesi(k, alan), ad)
     # Davet ya da sözleşme zorunlu belgedir, kabul mektubundan önce gelir.
-    for m in sorted(k["mektuplar"], key=lambda m: m["tur"] == "kabul"):
+    mektuplar = [] if mektupsuz else k["mektuplar"]
+    for m in sorted(mektuplar, key=lambda m: m["tur"] == "kabul"):
         d = ac(k["_kok"] / m["dosya"])
         ekle(d, range(1, len(d) + 1), {"davet": "Davet mektubu", "sozlesme": "Sözleşme", "kabul": "Kabul mektubu"}.get(m["tur"], m["tur"]))
     d = ac(k["_kok"] / k["yayinevi_belgesi"])
@@ -195,6 +197,8 @@ def birlestir(k):
 
     cikti.set_toc(yer_imleri)
     hedef = k["_kok"] / k["cikti"]
+    if mektupsuz:
+        hedef = hedef.with_stem(hedef.stem + "_ortak-yazar")
     hedef.parent.mkdir(parents=True, exist_ok=True)
     cikti.save(hedef, garbage=4, deflate=True)
     return hedef, len(cikti), yer_imleri
@@ -207,8 +211,10 @@ def main():
     b = alt.add_parser("bul")
     b.add_argument("kitap")
     b.add_argument("--baslik", required=True)
-    for ad in ("kontrol", "birlestir"):
-        alt.add_parser(ad).add_argument("kayit")
+    alt.add_parser("kontrol").add_argument("kayit")
+    c = alt.add_parser("birlestir")
+    c.add_argument("kayit")
+    c.add_argument("--mektupsuz", action="store_true", help="kişiye özel mektupları koymaz")
     a = p.parse_args()
     try:
         if a.komut == "bul":
@@ -226,7 +232,7 @@ def main():
         if a.komut == "kontrol":
             print("Denetim temiz.")
             return 0
-        hedef, sayi, imler = birlestir(k)
+        hedef, sayi, imler = birlestir(k, a.mektupsuz)
         print(f"Yazıldı: {hedef} ({sayi} sayfa)")
         for _, ad, sayfa in imler:
             print(f"  s. {sayfa}: {ad}")
