@@ -9,6 +9,7 @@ Araştırma görevlileri olarak birlikte geliştirdiğimiz Claude skill'leri.
 | `tubitak-proje-degerlendir-v1` | TÜBİTAK ARDEB proje önerilerini hakem formu ölçütlerine göre puanlar, forma kopyalanacak Word dosyası verir. |
 | `ders-muafiyet-raporu-v2` | Aftan dönen öğrenci için Af Öğrencisi Sorumluluk Belirleme Formunu, yatay/dikey geçişle gelen öğrenci için MEÜ Ders Muafiyet Raporunu transkriptten Word olarak doldurur. |
 | `gozetmenlik-duzenleyici-v1` | Karışık sınav gözetmenlik listesinden (Excel) kendi görevlerinizi ayıklar, tarihe göre sıralar ve ilk listeyle karşılaştırılmış yeni bir Excel verir. |
+| `akademik-tesvik-dosyasi-v1` | Yayımlanmış kitap bölümünün akademik teşvik belgelerini toplar, mektuplardaki boş alanları yakalar ve hepsini tek PDF'te birleştirir. |
 
 ## Kurulum
 

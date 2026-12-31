@@ -1,0 +1,4 @@
+{
+  "name": "akademik-tesvik-dosyasi-v1",
+  "description": "Yayımlanmış bir kitap bölümünün akademik teşvik belgelerini toplar, denetler ve tek PDF'te birleştirir: kapak, künye, içindekiler, bölüm, davet ve kabul mektubu, yayınevi belgesi. Kullanıcı 'akademik teşvik', 'teşvik dosyası', 'teşvik başvurusu', 'kitap bölümümün belgeleri', 'davet mektubunda kitap adı boş', 'davet ve kabul mektuplarını yenile' ya da 'bölümüm kaç puan eder' dediğinde kullan. Makale, atıf, proje ve YÖKSİS girişini kapsamaz; bölüm yazmak için kitap-bolumu-olusturucu kullanılır."
+}

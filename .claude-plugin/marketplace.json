@@ -29,6 +29,11 @@
       "name": "gozetmenlik-duzenleyici-v1",
       "source": "./plugins/gozetmenlik-duzenleyici-v1",
       "description": "Karışık sınav gözetmenlik listesinden (Excel) kendi görevlerinizi ayıklar, tarihe göre sıralar ve ilk listeyle karşılaştırılmış yeni bir Excel verir."
+    },
+    {
+      "name": "akademik-tesvik-dosyasi-v1",
+      "source": "./plugins/akademik-tesvik-dosyasi-v1",
+      "description": "Yayımlanmış kitap bölümünün akademik teşvik belgelerini toplar, mektuplardaki boş alanları yakalar ve hepsini tek PDF'te birleştirir."
     }
   ]
 }
