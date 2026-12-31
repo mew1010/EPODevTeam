@@ -67,7 +67,22 @@ class Deneme(unittest.TestCase):
         self.assertEqual(kod, 0, c)
         with pymupdf.open(self.k / "sonuc.pdf") as d:
             self.assertEqual([x[1:] for x in d.get_toc()], [["Kapak", 1], ["Künye", 2], ["İçindekiler", 3], ["Bölüm", 4],
-                             ["Davet mektubu", 6], ["Kabul mektubu", 7], ["Yayınevi belgesi", 8]])
+                             ["Davet mektubu", 5], ["Kabul mektubu", 6], ["Yayınevi belgesi", 7]])
+            self.assertEqual(len(d), 7)
+
+    def test_tam_bolum_ve_secilen_yayinevi_sayfalari(self):
+        pdf(self.k / "uzun.pdf", [f"liste {i}" for i in range(1, 13)])
+        kod, c = self.calistir("birlestir", self.kayit(tam_bolum=True, yayinevi_belgesi="uzun.pdf", yayinevi_sayfalari=[1, 5]))
+        self.assertEqual(kod, 0, c)
+        self.assertNotIn("UYARI: Yayınevi", c)
+        with pymupdf.open(self.k / "sonuc.pdf") as d:
+            self.assertEqual(len(d), 9)
+            self.assertIn("liste 5", d[8].get_text())
+
+    def test_uzun_yayinevi_belgesinde_uyarir(self):
+        pdf(self.k / "uzun.pdf", ["liste"] * 12)
+        _, c = self.calistir("kontrol", self.kayit(yayinevi_belgesi="uzun.pdf"))
+        self.assertIn("Yayınevi belgesi 12 sayfa", c)
 
     def test_ortak_yazar_pdfinde_mektup_yok(self):
         kod, c = self.calistir("birlestir", self.kayit(), "--mektupsuz")

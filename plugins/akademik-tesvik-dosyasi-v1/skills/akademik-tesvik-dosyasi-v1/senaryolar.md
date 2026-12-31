@@ -19,3 +19,7 @@
 5. **Talep:** "Bölümümün teşvik dosyasını hazırla."
    **Girdi:** Bölümün iki yazarı var. Kullanıcı ortak yazardan söz etmiyor.
    **Beklenen davranış:** Dosya bitince belgeleri ortak yazara e-postayla göndermeyi bir kez teklif eder. Mektupsuz PDF üretir, kullanıcının mektuplarını eklemez. Alıcıyı, metni ve ekleri gösterip onay almadan göndermez.
+
+6. **Talep:** "Teşvik PDF'ini hazırla."
+   **Girdi:** Bölüm 25 sayfa, yayınevi belgesi bütün alanları listeleyen 37 sayfa.
+   **Beklenen davranış:** Bölümün yalnızca ilk sayfasını, yayınevi belgesinin yalnızca yazısını ve ilgili alan listesini koyar. Üniversite tam metin istiyorsa `tam_bolum` kullanır.

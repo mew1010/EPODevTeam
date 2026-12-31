@@ -22,6 +22,8 @@ except ImportError:
 
 # Künye ve içindekiler kitabın başındadır; uzun ön bölümlü kitaplar için pay bırakıldı.
 ON_SAYFA = 30
+# Bundan uzun yayınevi belgeleri genellikle bütün alanların kitap listesini taşır.
+UZUN_BELGE = 10
 BOLUM_BASI = re.compile(r"^\s*(BÖLÜM|CHAPTER)\s+(\d+|[IVXL]+)\s*$", re.I | re.M)
 ICINDEKILER = re.compile(r"^\s*(içindekiler|İÇİNDEKİLER|contents|table of contents)\s*$", re.I | re.M)
 # Yayınevi şablonundan doldurulmadan kalan alanlar: %book_name%, {{ad}}, {ad}, [KİTAP ADI]
@@ -119,9 +121,16 @@ def sayfa_listesi(k, ad):
     if ad == "bolum":
         if len(s) != 2 or s[0] > s[1]:
             raise Hata("sayfalar.bolum [ilk, son] biçiminde olmalı.")
-        return list(range(s[0], s[1] + 1))
+        return list(range(s[0], s[1] + 1)) if k.get("tam_bolum") else [s[0]]
     if not s:
         raise Hata(f"sayfalar.{ad} boş.")
+    return s
+
+
+def yayinevi_sayfalari(k, belge):
+    s = k.get("yayinevi_sayfalari") or list(range(1, len(belge) + 1))
+    if min(s) < 1 or max(s) > len(belge):
+        raise Hata(f"yayinevi_sayfalari: belgede {len(belge)} sayfa var.")
     return s
 
 
@@ -171,7 +180,10 @@ def denetle(k):
     if not turler & {"davet", "sozlesme"}:
         hatalar.append("Davet mektubu ya da sözleşme yok; yönetmelik birini istiyor.")
 
-    ac(k["_kok"] / k["yayinevi_belgesi"])
+    belge = ac(k["_kok"] / k["yayinevi_belgesi"])
+    sayi = len(yayinevi_sayfalari(k, belge))
+    if not k.get("yayinevi_sayfalari") and sayi > UZUN_BELGE:
+        uyarilar.append(f"Yayınevi belgesi {sayi} sayfa; yayinevi_sayfalari ile yalnızca yazıyı ve ilgili alanın listesini seç.")
     return hatalar, uyarilar
 
 
@@ -193,7 +205,7 @@ def birlestir(k, mektupsuz=False):
         d = ac(k["_kok"] / m["dosya"])
         ekle(d, range(1, len(d) + 1), {"davet": "Davet mektubu", "sozlesme": "Sözleşme", "kabul": "Kabul mektubu"}.get(m["tur"], m["tur"]))
     d = ac(k["_kok"] / k["yayinevi_belgesi"])
-    ekle(d, range(1, len(d) + 1), "Yayınevi belgesi")
+    ekle(d, yayinevi_sayfalari(k, d), "Yayınevi belgesi")
 
     cikti.set_toc(yer_imleri)
     hedef = k["_kok"] / k["cikti"]

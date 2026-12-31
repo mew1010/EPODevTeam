@@ -1,6 +1,6 @@
 ---
 name: "akademik-tesvik-dosyasi-v1"
-description: "Yayımlanmış bir kitap bölümünün akademik teşvik belgelerini toplar, denetler ve tek PDF'te birleştirir: kapak, künye, içindekiler, bölüm, davet ve kabul mektubu, yayınevi belgesi. Kullanıcı 'akademik teşvik', 'teşvik dosyası', 'teşvik başvurusu', 'kitap bölümümün belgeleri', 'davet mektubunda kitap adı boş', 'davet ve kabul mektuplarını yenile' ya da 'bölümüm kaç puan eder' dediğinde kullan. Kitap bölümünde ya da makalede ortak yazar varsa belgeleri ona e-postayla göndermeyi teklif eder. Makale dosyası hazırlamayı, atıf, proje ve YÖKSİS girişini kapsamaz; bölüm yazmak için kitap-bolumu-olusturucu kullanılır."
+description: "Yayımlanmış bir kitap bölümünün akademik teşvik belgelerini toplar, denetler ve tek PDF'te birleştirir: kapak, künye, içindekiler, bölümün ilk sayfası, davet ve kabul mektubu, yayınevi belgesi. Kullanıcı 'akademik teşvik', 'teşvik dosyası', 'teşvik başvurusu', 'kitap bölümümün belgeleri', 'davet mektubunda kitap adı boş', 'davet ve kabul mektuplarını yenile' ya da 'bölümüm kaç puan eder' dediğinde kullan. Kitap bölümünde ya da makalede ortak yazar varsa belgeleri ona e-postayla göndermeyi teklif eder. Makale dosyası hazırlamayı, atıf, proje ve YÖKSİS girişini kapsamaz; bölüm yazmak için kitap-bolumu-olusturucu kullanılır."
 ---
 
 # Akademik Teşvik Dosyası: Kitap Bölümü
@@ -67,6 +67,7 @@ Her bölüm için bir kayıt dosyası oluştur. Yollar kayıt dosyasının klas�
     {"tur": "kabul", "dosya": "mektuplar/Y01_kabul.pdf"}
   ],
   "yayinevi_belgesi": "yayinevi/belge.pdf",
+  "yayinevi_sayfalari": [1, 2, 3],
   "cikti": "teslim/Y01_Ogretimde-Isik.pdf"
 }
 ```
@@ -74,6 +75,11 @@ Her bölüm için bir kayıt dosyası oluştur. Yollar kayıt dosyasının klas�
 ```
 python scripts/tesvik.py birlestir kayit-Y01.json
 ```
+
+Dosyayı kısa tut, komisyon yalnızca kanıta bakar:
+
+- **Bölüm:** PDF'e yalnızca ilk sayfası girer. Üniversite bölümün tamamını istiyorsa kayda `"tam_bolum": true` ekle.
+- **Yayınevi belgesi:** `yayinevi_sayfalari` alanına yalnızca imzalı yazıyı ve kullanıcının alanındaki kitap listesini yaz. Belgenin tamamını ayrı dosya olarak sakla, komisyon isterse verilir.
 
 `yazar`, başvuruyu yapan kişidir. `HATA` satırı varsa PDF üretilmez: belgeyi düzelt, kaydı belgeye uydurmak için değiştirme. `UYARI` satırlarını kullanıcıya bildir.
 
@@ -85,7 +91,7 @@ python scripts/tesvik.py birlestir kayit-Y01.json
 |---|---|---|---|---|
 
 - Toplamı iki duruma göre de ver ve 30 puanlık eşikle karşılaştır. Yayınevinin uluslararası sayılıp sayılmayacağına üniversite komisyonu karar verir; kesin puan söyleme.
-- Üniversitenin o yılki belge listesini sor. Listeler farklıdır ve bu skill'deki sıradan önce gelir.
+- Üniversitenin o yılki belge listesini sor. Bazısı bölümün ilk sayfasını, bazısı tamamını ister. Üniversitenin listesi bu skill'deki sıradan önce gelir.
 
 ### 7. Ortak yazara göndermeyi teklif et
 
@@ -112,7 +118,7 @@ Yayın makaleyse betiği kullanma. Kullanıcının elindeki makale PDF'ini ve de
 Konu: [Bölüm adı] için akademik teşvik belgeleri
 
 Merhaba [Ad],
-Ortak yazarı olduğumuz "[Bölüm adı]" için hazırladığım teşvik belgelerini ekte gönderiyorum. Dosyada kapak, künye, içindekiler, bölüm ve yayınevi belgesi var.
+Ortak yazarı olduğumuz "[Bölüm adı]" için hazırladığım teşvik belgelerini ekte gönderiyorum. Dosyada kapak, künye, içindekiler, bölümün ilk sayfası ve yayınevi belgesi var.
 Davet ve kabul mektupları kişiye özel olduğu için kendi adınıza olanları eklemeniz gerekiyor: [ekte / nereden alınacağı].
 İyi çalışmalar,
 [Kullanıcının adı]
