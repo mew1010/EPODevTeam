@@ -33,7 +33,7 @@
     {
       "name": "akademik-tesvik-dosyasi-v1",
       "source": "./plugins/akademik-tesvik-dosyasi-v1",
-      "description": "Yayımlanmış kitap bölümünün akademik teşvik belgelerini toplar, mektuplardaki boş alanları yakalar ve hepsini tek PDF'te birleştirir."
+      "description": "Yayımlanmış kitap bölümünün akademik teşvik belgelerini toplar, eksik ve boş mektupları yakalar, başvuru sistemine yüklenecek numaralı PDF'leri hazırlar."
     }
   ]
 }

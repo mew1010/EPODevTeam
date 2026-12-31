@@ -3,7 +3,7 @@
 Kaynak: [Akademik Teşvik Ödeneği Yönetmeliği](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.201811834.pdf). Yönetmelik değişebilir: her başvuru döneminde aşağıdaki değerleri bu bağlantıdan denetle.
 
 - **Yıl:** Kitabın yayımlanma yılı esastır. Daha önce değerlendirilen bölümün yeni baskısı sayılmaz.
-- **Belge:** Sözleşme ya da yayınevinden veya editörden gelen davet mektubu gerekir. Kitabın ISBN'i olmalıdır.
+- **Belge:** Sözleşme ya da yayınevinden veya editörden gelen davet mektubu gerekir. Mersin Üniversitesi başvurusunda her yazarın davet ve kabul mektubu istenir. Kitabın ISBN'i olmalıdır.
 - **Sınır:** Aynı kitaptan en çok iki bölüm sayılır.
 - **Sayılmayan:** Kongre bildirilerinden oluşan kitaplar ve soru kitapları.
 
