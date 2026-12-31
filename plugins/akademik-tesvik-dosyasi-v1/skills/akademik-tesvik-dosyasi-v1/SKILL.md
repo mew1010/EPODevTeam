@@ -32,12 +32,14 @@ Her bölüm için başlık, yazarlar, kitap adı ve yayınevini yaz. Yazar sayı
 
 ### 3. Mektupları denetle
 
-**Her yazarın** davet ve kabul mektubu gerekir, yalnızca başvuranınki yetmez. İki yazarlı bir bölümde dört mektup olur. Mektuplar kişi adına düzenlenir: kimin mektubunun eksik olduğunu baştan yaz ve ortak yazardan iste. Sözleşme varsa o da eklenir.
+**Her yazarın** davet ve kabul mektubu gerekir, yalnızca başvuranınki yetmez. İki yazarlı bir bölümde dört mektup olur. Mektuplar kişi adına düzenlenir: kimin mektubunun eksik olduğunu baştan yaz ve ortak yazardan iste. Sözleşme varsa o da eklenir; bütün yazarları kapsar, tek dosya yeter. Bidge panelinde davet mektuplarının yanındaki "Sözleşme" sütunundan iner.
 
 Mektupta `%book_name%` gibi doldurulmamış bir alan varsa mektup yenilenmelidir:
 
 1. Yayınevinin yazar panelinde mektubun yeniden oluşturulup oluşturulamadığına bak. Girişi kullanıcı yapar.
-2. Mektup kullanıcının hesabında yoksa başvuruyu büyük olasılıkla ilk yazar yapmıştır. Mektubu onun yenilemesi gerekir; ona gönderilecek kısa bir mesaj yaz, göndermeyi kullanıcıya bırak. Kullanıcı ilk yazarsa panelde ortak yazarların mektuplarının da olup olmadığına bak; varsa onları da yenile ve yazarlarına iletmesini hatırlat.
+2. Bölüm panelde görünmüyorsa kullanıcının ikinci bir hesabı olabilir. Paneller mektubu başvuruyu yapana değil, o yazar için başvuruya yazılan e-posta adresine bağlar. Kullanıcının bütün e-posta kutularında (kişisel ve kurumsal) yayınevinin adını ve "hesabınızı oluşturunuz" iletisini ara. İleti hangi adrese geldiyse kullanıcı panele o adresle kaydolur ya da girer. Hesabı ve şifreyi kullanıcı oluşturur.
+   - Ortak yazar da kendi mektuplarını aynı yolla kendi hesabından alır. Bunu kullanıcı yapamaz; ortak yazara gönderilecek mesaja bu adımları yaz.
+   - Panel kullanmayan yayınevleri mektupları her yazara e-postayla gönderir. Ortak yazar kendi kutusuna bakar, yoksa yayınevinden ister.
 3. Yenileme formu bir beyan ya da onay kutusu istiyorsa metnini kullanıcıya aynen göster. Açık onayı olmadan kutuyu işaretleme, formu gönderme.
 4. Göndermeden önce formdaki kitap adını ve tarihi künyeyle karşılaştır. Fark varsa dur.
 5. Panelde son tarih varsa (ör. DOI atanınca değişikliğin kapanması) bunu kullanıcıya ilk sırada söyle.

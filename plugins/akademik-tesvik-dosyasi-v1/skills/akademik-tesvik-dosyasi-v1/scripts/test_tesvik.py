@@ -100,7 +100,7 @@ class Deneme(unittest.TestCase):
 
     def test_sozlesme_ve_tam_bolum(self):
         pdf(self.k / "uzun.pdf", [f"liste {i}" for i in range(1, 13)])
-        pdf(self.k / "sozlesme.pdf", ["Örnek Kitap sözleşmesi"])
+        pdf(self.k / "sozlesme.pdf", [f"Bölümün adı: {BASLIK}"])
         y = self.kayit(tam_bolum=True, yayinevi_belgesi="uzun.pdf", yayinevi_sayfalari=[1, 5])
         k = json.loads(y.read_text(encoding="utf-8"))
         k["mektuplar"].append({"tur": "sozlesme", "dosya": "sozlesme.pdf"})
@@ -110,6 +110,11 @@ class Deneme(unittest.TestCase):
         self.assertNotIn("UYARI: Yayınevi", c)
         d = self.dosyalar()
         self.assertEqual((d["1.4 Sözleşme.pdf"], d["1.6 Kitap Bölümü.pdf"], d["1.7 Örnek Uluslararası Yayınevi Belgesi.pdf"]), (1, 2, 2))
+
+    def test_baska_bolumun_sozlesmesini_yakalar(self):
+        pdf(self.k / "sozlesme.pdf", ["Bölümün adı: Başka Konu"])
+        _, c = self.calistir("kontrol", self.kayit(mektuplar=[{"tur": "sozlesme", "dosya": "sozlesme.pdf"}]))
+        self.assertIn("başka bölümün sözleşmesi", c)
 
     def test_uzun_yayinevi_belgesinde_uyarir(self):
         pdf(self.k / "uzun.pdf", ["liste"] * 12)

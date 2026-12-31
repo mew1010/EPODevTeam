@@ -184,6 +184,11 @@ def denetle(k):
             hatalar.append(f"{ad}: doldurulmamış alan var: {', '.join(bos)}")
         if m.get("yazar") and sade(m["yazar"]) not in sade(t):
             hatalar.append(f"{ad}: {m['yazar']} adına değil.")
+        if m["tur"] == "sozlesme":
+            # Sözleşme başvuru sırasında yapılır; kitap adı henüz belli değildir, bölüm adı yazar.
+            if baslik not in sade(t):
+                hatalar.append(f"{ad}: bölüm başlığı yok, başka bölümün sözleşmesi olabilir.")
+            continue
         if not bos and kitap_adi not in sade(t):
             hatalar.append(f"{ad}: kitap adı yok ya da farklı.")
         if baslik not in sade(t):
